@@ -239,7 +239,7 @@ finalForm.addEventListener('submit', (e) => {
   };
 
   // 4. Cole a URL do seu Apps Script aqui
-  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxXSU3M3XIBCkADFsUsAHPl2CMqfeKZD42EuOorS6qdNjLzepqZ9q9AE1mrUWoSyTU/exec";
+  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby_c1uPegu2ulAdvFi_CP7t4n3AYG6H7wqJoYB43SMjBS1Yt3BlaVB4Zg7fC2DLNigv/exec";
 
   // 5. Envia os dados para o Google Sheets
   fetch(GOOGLE_SCRIPT_URL, {
