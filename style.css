@@ -1,0 +1,87 @@
+/* style.css - improved quiz visual */
+:root{
+  --bg1:#111827;
+  --accent1:#7f1d1d;
+  --accent2:#be185d;
+  --card-bg: rgba(255,255,255,0.06);
+  --glass: rgba(255,255,255,0.06);
+  --muted: rgba(255,255,255,0.8);
+  --correct: #16a34a;
+  --wrong: #dc2626;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:linear-gradient(135deg,var(--accent1),var(--accent2));color:white;-webkit-font-smoothing:antialiased;}
+
+#bg{
+  position:fixed;inset:0;z-index:0;overflow:hidden;
+  background: radial-gradient(circle at 10% 20%, rgba(255,255,255,0.03), transparent 6%),
+              radial-gradient(circle at 90% 80%, rgba(255,255,255,0.02), transparent 8%);
+  animation: bgmove 18s linear infinite;
+}
+@keyframes bgmove{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  50%{transform:translate3d(-6%,3%,0) scale(1.02)}
+  100%{transform:translate3d(0,0,0) scale(1)}
+}
+
+/* subtle floating particles */
+#bg::after{
+  content:'';
+  position:absolute;inset:0;
+  background-image:radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size:120px 120px;
+  opacity:0.9;mix-blend-mode:overlay;
+  animation: floaty 12s linear infinite;
+}
+@keyframes floaty{0%{transform:translateY(0)}50%{transform:translateY(-20px)}100%{transform:translateY(0)}}
+
+.container{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;padding:32px;width:100%;min-height:100vh;}
+.card{width:100%;max-width:840px;background-image:url('imagem/aids_e_hiv-02.png');background-size:cover;background-position:center;background-repeat:no-repeat;border-radius:16px;padding:22px;box-shadow:0 12px 36px rgba(0,0,0,0.35);backdrop-filter:blur(80px);border:1px solid rgba(255,255,255,0.04);}
+
+/* layout */
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:18px;min-height: 250px;}
+.gap{gap:12px;}
+.lead{color:white;max-width:78%;margin:0 auto;}
+.btn{cursor:pointer;border-radius:12px;padding:10px 16px;border:none;font-weight:700;background:rgba(255,255,255,0.95);color:var(--accent1);box-shadow:0 8px 18px rgba(0,0,0,0.25);}
+.btn:hover{transform:translateY(-3px)}
+.btn.small{padding:8px 12px;border-radius:10px}
+.btn.primary{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:white;box-shadow:0 8px 30px rgba(0,0,0,0.35)}
+
+/* quiz */
+.meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding:6px 2px;color:rgba(255,255,255,0.9)}
+.progress-wrap{height:10px;background:rgba(255,255,255,0.04);border-radius:999px;overflow:hidden;margin-bottom:16px}
+.progress{height:100%;width:0;background:linear-gradient(90deg,#f43f5e,#fb7185);transition:width .25s linear}
+
+.question{font-weight:800;font-size:20px;margin:6px 0 14px;text-align:center;padding:0 10px}
+
+.options{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.options li{list-style:none;margin:0;padding:0}
+.option-btn{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.04);cursor:pointer;font-weight:700;color:white;text-align:left}
+.option-btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,0.25)}
+.option-btn .label{min-width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,0.06);display:inline-flex;align-items:center;justify-content:center;color:white;font-weight:900}
+.option-btn.disabled{opacity:0.95;cursor:default;transform:none;box-shadow:none}
+
+/* feedback */
+.feedback{margin-top:12px;min-height:34px;color:rgba(255,255,255,0.95);font-weight:700}
+
+/* correct/wrong */
+.option-correct{background:linear-gradient(90deg,#16a34a,#10b981);color:white;border:none}
+.option-wrong{background:linear-gradient(90deg,#ef4444,#dc2626);color:white;border:none}
+
+/* footer */
+.footer{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.score{font-weight:800}
+.controls{display:flex;gap:8px;align-items:center}
+
+/* final */
+.final .lead{font-size:18px}
+@media(min-width:720px){ .lead{max-width:60%} }
+
+/* style.css */
+
+/* Adicione esta regra ao final do arquivo */
+#nameInput::placeholder {
+  color: #777; /* Cor do placeholder */
+}

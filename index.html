@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quiz Interativo sobre HIV</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="bg"></div>
+
+  <main class="container" id="app">
+    <!-- Tela inicial -->
+    <section id="welcome" class="card center">
+      <h1>🧠 Quiz sobre HIV</h1>
+      <p class="lead">Teste seus conhecimentos sobre HIV. Você terá <strong>20 segundos</strong> para cada pergunta.</p>
+      <div class="center gap">
+        <button id="startBtn" class="btn primary">Iniciar Quiz</button>
+        <button id="helpBtn" class="btn">Instruções</button>
+      </div>
+      <small class="muted">Todos os direitos reservados. Copyright ©.</small>
+    </section>
+
+    <!-- Nome -->
+    <section id="nameSection" class="card center" style="display:none">
+      <h2>👋 Qual é o seu nome?</h2>
+      <p class="lead">Digite seu nome para começar.</p>
+      <form id="nameForm" class="center gap" style="padding:0; min-height:auto; margin-top: 20px;">
+        <input type="text" id="nameInput" class="btn" placeholder="Digite seu nome..." required 
+               style="width: 40%; text-align: center; color: #333; background: rgba(255,255,255,0.9);">
+        <div class="center gap">
+          <button type="submit" id="proceedBtn" class="btn primary">Começar!</button>
+          <button type="button" id="backBtn" class="btn">Voltar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Quiz -->
+    <section id="quiz" class="card" style="display:none">
+      <div class="meta">
+        <div>Pergunta <span id="qNum">1</span> de <span id="qTotal">10</span></div>
+        <div><span id="timer">⏰ 20s</span></div>
+      </div>
+
+      <div class="progress-wrap"><div id="progress" class="progress"></div></div>
+      <h2 id="question" class="question">Pergunta</h2>
+      <ol id="options" class="options"></ol>
+      <div id="feedback" class="feedback"></div>
+
+      <div class="footer">
+        <div class="score">Pontuação: <strong id="score">0</strong></div>
+        <div class="controls">
+          <button id="nextBtn" class="btn" style="display:none">Próxima</button>
+          <button id="quitBtn" class="btn small">Sair</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final -->
+    <section id="final" class="card center" style="display:none">
+      <h2>🎉 Quiz Concluído!</h2>
+      
+      <p id="finalText" class="lead">Calculando pontuação...</p>
+      
+      <form id="scoreForm" class="center gap" style="padding:0; min-height:auto;">
+        
+        <input type="hidden" name="nome" id="formPlayerName">
+        <input type="hidden" name="pontuacao" id="formPlayerScore">
+
+        <div class="center gap">
+          <button type="submit" class="btn primary">Salvar minha Pontuação</button>
+          <button id="retryBtn" type="button" class="btn">Jogar Novamente</button>
+        </div>
+      </form>
+
+      <small class="muted">Fonte: Material didático e protocolos clínicos.</small>
+    </section>
+  </main>
+
+  <!-- Sons -->
+  <audio id="snd-correct" src="https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg" preload="auto"></audio>
+  <audio id="snd-wrong" src="https://actions.google.com/sounds/v1/cartoon/wood_plank_flicks.ogg" preload="auto"></audio>
+  <audio id="snd-tick" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg" preload="auto"></audio>
+  <audio id="snd-end" src="https://actions.google.com/sounds/v1/cartoon/metal_clang.ogg" preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
